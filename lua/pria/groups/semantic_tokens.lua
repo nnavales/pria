@@ -46,6 +46,7 @@ function M.get(c)
 		["@lsp.typemod.typeAlias.defaultLibrary"] = "@type.definition",
 		["@lsp.typemod.variable.callable"] = "@function",
 		["@lsp.typemod.variable.defaultLibrary"] = "@variable.builtin",
+		["@lsp.typemod.variable.defaultLibrary.go"] = "@constant.builtin",
 		["@lsp.typemod.variable.injected"] = "@variable",
 		["@lsp.typemod.variable.static"] = "@constant",
 		["@lsp.type.comment.c"] = "@comment",
