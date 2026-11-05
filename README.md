@@ -32,10 +32,11 @@ Pria is a colorscheme of muted metal and luminous color.
         },
     },
 }
-
 ```
 
-```vim
+Call this after lazy.nvim has loaded:
+
+```lua
 vim.cmd.colorscheme("pria")
 ```
 

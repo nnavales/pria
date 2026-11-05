@@ -1,10 +1,36 @@
 local M = {}
 
+local function build(opts)
+	local colors = require("pria.colors").setup(opts)
+	return require("pria.groups").setup(colors, opts), colors
+end
+
+local function apply(groups)
+	for group, hl in pairs(groups) do
+		hl = type(hl) == "string" and { link = hl } or hl
+		vim.api.nvim_set_hl(0, group, hl)
+	end
+end
+
+local function reapply()
+	if vim.g.colors_name ~= "pria" then
+		return
+	end
+	local groups = build(require("pria.config").extend())
+	apply(groups)
+end
+
+local function watch()
+	local augroup = vim.api.nvim_create_augroup("PriaHighlights", { clear = true })
+	vim.api.nvim_create_autocmd("VimEnter", { group = augroup, callback = reapply })
+	vim.api.nvim_create_autocmd("User", { group = augroup, pattern = "LazyLoad", callback = reapply })
+	vim.api.nvim_create_autocmd("User", { group = augroup, pattern = "VeryLazy", callback = reapply })
+end
+
 ---@param opts? pria.Config
 function M.setup(opts)
 	opts = require("pria.config").extend(opts)
-	local colors = require("pria.colors").setup(opts)
-	local groups = require("pria.groups").setup(colors, opts)
+	local groups, colors = build(opts)
 
 	vim.cmd("highlight clear")
 
@@ -15,14 +41,13 @@ function M.setup(opts)
 	vim.o.termguicolors = true
 	vim.g.colors_name = "pria"
 
-	for group, hl in pairs(groups) do
-		hl = type(hl) == "string" and { link = hl } or hl
-		vim.api.nvim_set_hl(0, group, hl)
-	end
+	apply(groups)
 
 	if opts.terminal_colors then
 		M.terminal(colors)
 	end
+
+	watch()
 end
 
 ---@param colors pria.ColorScheme
