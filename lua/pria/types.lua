@@ -1,19 +1,58 @@
+---@class pria.UI
+---@field selection? string
+---@field search? string
+---@field search_bg? string
+---@field substitute? string
+---@field match? string
+---@field title? string
+---@field success? string
+---@field error? string
+---@field warning? string
+---@field info? string
+---@field hint? string
+---@field git? pria.GitColors
+---@field diff? pria.DiffColors
+---@field diagnostic_fg? pria.DiagnosticColors
+---@field diagnostic_bg? pria.DiagnosticColors
+---@field terminal? pria.TerminalColors
+
+---@class pria.Variant
+---@field background? "dark"|"light"
+---@field palette table<string, string>
+---@field ui? pria.UI
+
 ---@class pria.Palette
----@field blue string
----@field green string
----@field lilac string
----@field rose string
----@field yellow string
----@field orange string
----@field sky string
----@field cyan string
----@field red string
----@field silver string
----@field fg2 string
----@field fg string
 ---@field bg string
 ---@field bg2 string
 ---@field bg3 string
+---@field fg string
+---@field fg2 string
+---@field blue string
+---@field cyan string
+---@field sky string
+---@field green string
+---@field rose string
+---@field lilac string
+---@field silver string
+---@field yellow string
+---@field orange string
+---@field red string
+---@field keyword string
+---@field func string
+---@field type string
+---@field string string
+---@field number string
+---@field decorator string
+---@field member string
+---@field constant? string
+---@field success string
+---@field warning string
+---@field error string
+---@field info string
+---@field hint string
+---@field comment? string
+---@field faint? string
+---@field structure? string
 
 ---@class pria.GitColors
 ---@field add string
@@ -52,11 +91,7 @@
 
 ---@class pria.ColorScheme: pria.Palette
 ---@field none string
----@field success string
----@field error string
----@field warning string
----@field info string
----@field hint string
+---@field constant string
 ---@field comment string
 ---@field faint string
 ---@field structure string

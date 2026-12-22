@@ -6,8 +6,12 @@ local M = {}
 ---@param opts? pria.Config
 function M.load(opts)
 	opts = require("pria.config").extend(opts)
+	if opts.variant then
+		config.options.variant = opts.variant
+	end
 
-	vim.o.background = "dark"
+	local variant = require("pria.palettes").resolve(config.options.variant)
+	vim.o.background = variant.background
 	return require("pria.theme").setup(opts)
 end
 

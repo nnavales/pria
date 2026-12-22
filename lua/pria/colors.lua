@@ -5,70 +5,61 @@ local util = require("pria.util")
 ---@param opts? pria.Config
 function M.setup(opts)
 	opts = require("pria.config").extend(opts)
-    -- stylua: ignore
+
+	local palettes = require("pria.palettes")
+	local variant = palettes.get(opts.variant or "default")
+	local resolved = palettes.resolve(opts.variant)
+
 	---@class Palette
-	local palette = {
-		bg  = "#212527", -- main background
-		bg2 = "#1C1F21", -- secondary background (recessed: floats, popups)
-		bg3 = "#2A2F32", -- raised surface + separator lines (cursorline, borders, titles)
-
-		fg  = "#D3D9DA", -- main text
-		fg2 = "#8A9698", -- secondary text (seeds comment/faint)
-
-		rose    =       "#F7ABD1", -- numbers, bools, literals
-		blue =          "#79BCF6", -- keywords
-		sky    =        "#ACEAFE", -- types, builtin-types
-		cyan   =        "#34DACA", -- functions, methods
-		green  =        "#89E28D", -- strings
-		lilac  =        "#BFBAFA", -- decorators, search
-		silver  =       "#A8BEC2", -- members/attributes
-
-		yellow =        "#E3B341", -- UI only: warnings
-		orange =        "#ECA25C",
-		red =           "#FF7A7A", -- UI only: errors, deletions
-	}
+	local palette = resolved.palette
 
 	---@class pria.ColorScheme: Palette
 	local colors = vim.deepcopy(palette)
 
 	colors.none = "NONE"
 
-	colors.comment = util.mix(colors.fg2, colors.bg, 0.15)
-	colors.faint = util.mix(colors.fg2, colors.bg, 0.62) -- line numbers, nontext, disabled
-	colors.structure = util.darken(colors.silver, 0.055)
+	-- fg2 may be omitted by a variant; in that case derive it from fg.
+	if not (variant.palette and variant.palette.fg2 ~= nil) then
+		colors.fg2 = util.mix(colors.fg, colors.bg, 0.06)
+	end
+
+	colors.constant = colors.constant or colors.fg
+	colors.comment = colors.comment or util.mix(colors.fg2, colors.bg, 0.15)
+	colors.faint = colors.faint or util.mix(colors.fg2, colors.bg, 0.62) -- line numbers, nontext, disabled
+	colors.structure = colors.structure or util.darken(colors.member, 0.055)
 
 	-- Faint color washes: an accent mixed over the background.
 	local wash = function(color, amount)
 		return util.mix(colors.bg, color, amount)
 	end
 
-	-- unified selection: Visual, menu/picker selection, LSP refs
-	colors.selection = wash(colors.blue, 0.28)
+	-- UI tokens derive from UI roles, never from syntax roles, so retuning
+	-- syntax colors does not move selections, diffs, diagnostics or git signs.
+	colors.selection = colors.selection or wash(colors.info, 0.28)
 
-	colors.success = colors.green
-	colors.error = colors.red
-	colors.warning = colors.yellow
-	colors.info = colors.blue
-	colors.hint = colors.sky
+	colors.success = colors.success or colors.string
+	colors.error = colors.error or "#FF7A7A"
+	colors.warning = colors.warning or "#E3B341"
+	colors.info = colors.info or colors.keyword
+	colors.hint = colors.hint or colors.type
 
-	-- search & match:
-	colors.search = colors.lilac
-	colors.search_bg = wash(colors.lilac, 0.14)
-	colors.substitute = colors.lilac
-	colors.match = colors.lilac
-	colors.title = colors.sky
+	colors.search = colors.search or colors.decorator
+	colors.search_bg = colors.search_bg or wash(colors.decorator, 0.14)
+	colors.substitute = colors.substitute or colors.decorator
+	colors.match = colors.match or colors.decorator
+	colors.title = colors.title or colors.hint
 
-	colors.git = {
-		add = colors.green,
-		delete = colors.red,
-		change = colors.sky,
+	colors.git = colors.git or {
+		add = colors.success,
+		delete = colors.error,
+		change = colors.hint,
 	}
 
-	colors.diff = {
-		add = wash(colors.green, 0.16),
-		change = wash(colors.blue, 0.16),
-		delete = wash(colors.red, 0.16),
-		text = wash(colors.blue, 0.22),
+	colors.diff = colors.diff or {
+		add = wash(colors.success, 0.16),
+		change = wash(colors.info, 0.16),
+		delete = wash(colors.error, 0.16),
+		text = wash(colors.info, 0.22),
 	}
 
 	-- Inline diagnostics render as chips: a calm, desaturated accent for the
@@ -77,28 +68,28 @@ function M.setup(opts)
 		return util.desaturate(util.mix(colors.fg, accent, 0.6), 0.2)
 	end
 
-	colors.diagnostic_fg = {
-		error = annotation(colors.red),
-		warning = annotation(colors.yellow),
-		info = annotation(colors.blue),
-		hint = annotation(colors.sky),
+	colors.diagnostic_fg = colors.diagnostic_fg or {
+		error = annotation(colors.error),
+		warning = annotation(colors.warning),
+		info = annotation(colors.info),
+		hint = annotation(colors.hint),
 	}
-	colors.diagnostic_bg = {
-		error = wash(colors.red, 0.18),
-		warning = wash(colors.yellow, 0.18),
-		info = wash(colors.blue, 0.18),
-		hint = wash(colors.sky, 0.18),
+	colors.diagnostic_bg = colors.diagnostic_bg or {
+		error = wash(colors.error, 0.18),
+		warning = wash(colors.warning, 0.18),
+		info = wash(colors.info, 0.18),
+		hint = wash(colors.hint, 0.18),
 	}
 
 	if opts.terminal_colors then
 		local terminal = {
 			black = colors.bg,
-			red = colors.red,
-			green = colors.green,
-			yellow = colors.yellow,
-			blue = colors.blue,
-			magenta = colors.lilac,
-			cyan = colors.cyan,
+			red = colors.error,
+			green = colors.success,
+			yellow = colors.warning,
+			blue = colors.info,
+			magenta = colors.decorator,
+			cyan = colors.func,
 			white = colors.fg,
 		}
 
@@ -117,6 +108,11 @@ function M.setup(opts)
 		end
 
 		colors.terminal = terminal
+	end
+
+	-- Variant-level UI overrides: keep structural colors independent from syntax.
+	if resolved.ui then
+		colors = vim.tbl_deep_extend("force", colors, resolved.ui)
 	end
 
 	return colors

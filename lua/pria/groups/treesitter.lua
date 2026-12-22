@@ -14,15 +14,15 @@ function M.get(c, opts)
 
 		["@string"] = "String",
 		["@string.documentation"] = "@string",
-		["@string.regexp"] = { fg = c.green },
-		["@string.escape"] = { fg = c.lilac },
+		["@string.regexp"] = { fg = c.string },
+		["@string.escape"] = { fg = c.decorator },
 
 		["@character"] = "Character",
 		["@character.printf"] = "@character",
 		["@character.special"] = "@character",
 
 		["@constant"] = "Constant",
-		["@constant.builtin"] = { fg = c.rose },
+		["@constant.builtin"] = { fg = c.number },
 		["@constant.macro"] = "@constant",
 		["@constant.regexp"] = "@constant",
 
@@ -67,15 +67,15 @@ function M.get(c, opts)
 		["@type.builtin"] = "@type",
 		["@type.definition"] = "@type",
 
-		["@property"] = { fg = c.silver },
+		["@property"] = { fg = c.member },
 
-		["@tag"] = { fg = c.sky },
+		["@tag"] = { fg = c.type },
 		["@tag.builtin"] = "@tag",
-		["@tag.attribute"] = { fg = c.silver },
+		["@tag.attribute"] = { fg = c.member },
 		["@tag.delimiter"] = "Delimiter",
 
 		["@variable"] = { fg = c.fg },
-		["@variable.member"] = { fg = c.silver },
+		["@variable.member"] = { fg = c.member },
 		["@variable.parameter"] = "@variable",
 		["@variable.parameter.builtin"] = "@variable",
 		["@variable.builtin"] = { fg = c.fg, style = opts.styles.builtins },
@@ -90,7 +90,7 @@ function M.get(c, opts)
 
 		["@punctuation.delimiter"] = "Delimiter",
 		["@punctuation.bracket"] = "Delimiter",
-		["@punctuation.special"] = { fg = c.lilac },
+		["@punctuation.special"] = { fg = c.decorator },
 		["@punctuation.special.diff"] = { fg = c.structure },
 		["@punctuation.bracket.regexp"] = "Delimiter",
 		["@punctuation.special.markdown"] = { fg = c.structure },
@@ -143,8 +143,8 @@ function M.get(c, opts)
 		["@symbol"] = "Identifier",
 		["@text"] = { fg = c.fg },
 		["@text.danger"] = { fg = c.error },
-		["@text.diff.add"] = { fg = c.green, bg = c.diff.add, blend = 20 },
-		["@text.diff.delete"] = { fg = c.red, bg = c.diff.delete, blend = 20 },
+		["@text.diff.add"] = { fg = c.success, bg = c.diff.add, blend = 20 },
+		["@text.diff.delete"] = { fg = c.error, bg = c.diff.delete, blend = 20 },
 		["@text.emphasis"] = { italic = true },
 		["@text.environment"] = "Macro",
 		["@text.environment.name"] = "Type",
@@ -180,7 +180,7 @@ function M.get(c, opts)
 
 		["@variable.parameter.tsx"] = "@variable.parameter",
 
-		htmlArg = { fg = c.silver },
+		htmlArg = { fg = c.member },
 		htmlBold = { bold = true },
 		htmlEndTag = { fg = c.fg2 },
 		htmlH1 = "Title",
@@ -192,8 +192,8 @@ function M.get(c, opts)
 		htmlLink = "Underlined",
 		htmlTag = { fg = c.fg2 },
 		htmlTagN = { fg = c.fg },
-		htmlTagName = { fg = c.sky },
-		tsxAttrib = { fg = c.silver },
+		htmlTagName = { fg = c.type },
+		tsxAttrib = { fg = c.member },
 	}
 end
 

@@ -1,6 +1,7 @@
 local M = {}
 
 ---@class pria.Config
+---@field variant string
 ---@field transparent boolean
 ---@field dim boolean
 ---@field borders boolean
@@ -8,6 +9,7 @@ local M = {}
 ---@field styles table
 ---@field plugins table<string, boolean>
 M.defaults = {
+	variant = "default", -- theme palette variant (see lua/pria/palettes/)
 	transparent = false, -- disable background color (use terminal background)
 	dim = false, -- dim inactive window `:h hl-NormalNC`
 	borders = true, -- show borders around floating windows and popups

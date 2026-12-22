@@ -19,6 +19,7 @@ Pria is a colorscheme of muted metal and luminous color.
     lazy = false,
     priority = 1000,
     opts = {
+        variant = "default",                    -- Palette variant (see lua/pria/palettes/)
         transparent = false,                    -- Disable background color (use terminal background)
         dim = true,                             -- Dim inactive windows
         borders = true,                         -- Show borders around floating windows and popups
@@ -41,6 +42,31 @@ vim.cmd.colorscheme("pria")
 ```
 
 Each style accepts attributes such as `bold`, `italic`, and `underline`.
+
+Palette variants live in `lua/pria/palettes/`, one file per variant. The `palette` table has two layers:
+
+- **Base colors**: named hex values (`blue`, `green`, `rose`, `bg`, ...). This is the single source of truth.
+- **Semantic roles**: references to a base color name (`keyword = "blue"`) or a raw hex (`keyword = "#79BCF6"`).
+
+Changing a base color moves every role that points to it. Overriding a role changes only that role. UI derivations (`selection`, `search`, `match`, `git`, `diff`, diagnostics) and base-colored surfaces (icons, lualine, indents) use the base names directly.
+
+```lua
+return {
+  background = "dark",
+  palette = {
+    blue = "#64A4B0", -- base: change this...
+    green = "#74C9BE",
+    keyword = "blue", -- ...and keyword follows
+    string = "green",
+    success = "green", -- or point any role at another base, or a hex
+  },
+  ui = {
+    match = "blue", -- UI overrides accept palette names or hexes too
+  },
+}
+```
+
+Every variant must define at least the complete set of keys from `default.lua` (surfaces, base colors, and roles); this is validated when the variant loads. Extra base colors and tokens are allowed. Derived tokens can also be overridden in `ui`. Syntax groups consume semantic roles, while icon/lualine color-family groups consume base colors directly.
 
 Lualine themes are included: use `pria` or `pria_transparent`.
 
@@ -180,20 +206,23 @@ colorscheme pria
 
 ### Core palette
 
-| Color    | Hex       | RGB                  | Purpose                                  |
+| Base     | Hex       | RGB                  | Used by                                  |
 | -------- | --------- | -------------------- | ---------------------------------------- |
 | `bg`     | `#212527` | `rgb(33, 37, 39)`    | Main background                          |
 | `bg2`    | `#1C1F21` | `rgb(28, 31, 33)`    | Recessed surfaces: floats and popups     |
 | `bg3`    | `#2A2F32` | `rgb(42, 47, 50)`    | Raised surfaces, separators, and borders |
-| `fg`     | `#D3D9DA` | `rgb(211, 217, 218)` | Main text                                |
+| `fg`     | `#D3D9DA` | `rgb(211, 217, 218)` | Main text, constants                     |
 | `fg2`    | `#8A9698` | `rgb(138, 150, 152)` | Secondary text                           |
-| `rose`   | `#F7ABD1` | `rgb(247, 171, 209)` | Numbers, booleans, and literals          |
-| `blue`   | `#79BCF6` | `rgb(121, 188, 246)` | Keywords and links                       |
-| `sky`    | `#ACEAFE` | `rgb(172, 234, 254)` | Types and titles                         |
+| `blue`   | `#79BCF6` | `rgb(121, 188, 246)` | Keyword, info                            |
 | `cyan`   | `#34DACA` | `rgb(52, 218, 202)`  | Functions and methods                    |
-| `green`  | `#89E28D` | `rgb(137, 226, 141)` | Strings and additions                    |
-| `lilac`  | `#BFBAFA` | `rgb(191, 186, 250)` | Decorators and search                    |
-| `silver` | `#A8BEC2` | `rgb(168, 190, 194)` | Members and attributes                   |
+| `sky`    | `#ACEAFE` | `rgb(172, 234, 254)` | Types, hints, titles                     |
+| `green`  | `#89E28D` | `rgb(137, 226, 141)` | Strings, success                         |
+| `rose`   | `#F7ABD1` | `rgb(247, 171, 209)` | Numbers, booleans, literals              |
+| `lilac`  | `#BFBAFA` | `rgb(191, 186, 250)` | Decorators, search                       |
+| `silver` | `#A8BEC2` | `rgb(168, 190, 194)` | Members, attributes, structure seed      |
+| `yellow` | `#E3B341` | `rgb(227, 179, 65)`  | Warnings                                 |
+| `orange` | `#ECA25C` | `rgb(236, 162, 92)`  | Icons                                    |
+| `red`    | `#FF7A7A` | `rgb(255, 122, 122)` | Errors                                   |
 
 <details>
 <summary>Interface colors</summary>
@@ -209,9 +238,6 @@ colorscheme pria
 | `substitute` | `#BFBAFA` | `rgb(191, 186, 250)` | Substitute highlight                                   |
 | `match`      | `#BFBAFA` | `rgb(191, 186, 250)` | Matching brackets and picker matches                   |
 | `title`      | `#ACEAFE` | `rgb(172, 234, 254)` | Float, picker, and section titles                      |
-| `yellow`     | `#E3B341` | `rgb(227, 179, 65)`  | Warnings and special states                            |
-| `orange`     | `#ECA25C` | `rgb(236, 162, 92)`  | Icons                                                  |
-| `red`        | `#FF7A7A` | `rgb(255, 122, 122)` | Errors and deletions                                   |
 | `success`    | `#89E28D` | `rgb(137, 226, 141)` | Success messages and health checks                     |
 | `warning`    | `#E3B341` | `rgb(227, 179, 65)`  | Warnings                                               |
 | `error`      | `#FF7A7A` | `rgb(255, 122, 122)` | Errors                                                 |
