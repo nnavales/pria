@@ -15,7 +15,11 @@ function M.load(opts)
 	return require("pria.theme").setup(opts)
 end
 
-M.setup = config.setup
+---@param opts? pria.Config
+function M.setup(opts)
+	config.setup(opts)
+	return M.load(opts)
+end
 
 --- Register the opt-in development commands (`PriaReload`, `PriaInspect`).
 ---@param opts? { reload?: boolean, inspect?: boolean }
