@@ -1,0 +1,23 @@
+[delta]
+  syntax-theme                 = pria-petrol
+
+  plus-style                   = "syntax #283D38"
+  plus-emph-style              = "#87D4A4 #283D38 bold"
+  plus-non-emph-style          = "syntax #283D38"
+
+  minus-style                  = "syntax #393333"
+  minus-emph-style             = "#F27E7E #393333 bold"
+  minus-non-emph-style         = "syntax #393333"
+
+  line-numbers-minus-style     = "#F27E7E"
+  line-numbers-plus-style      = "#87D4A4"
+  line-numbers-zero-style      = "#9AABAD"
+  line-numbers-left-style      = "#455355"
+  line-numbers-right-style     = "#455355"
+
+  file-style                   = "#B9F2FF"
+  file-decoration-style        = "omit"
+  commit-style                 = "#2AA5B5"
+  hunk-header-style            = "line-number syntax"
+  hunk-header-line-number-style = "#2AA5B5"
+  hunk-header-decoration-style = "#243437"

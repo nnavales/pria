@@ -1,0 +1,114 @@
+colourful: true
+
+filekinds:
+    normal: { foreground: "#C8D4D5", is_bold: false, is_dimmed: false, is_underline: false }
+    directory: { foreground: "#B9F2FF", is_bold: false, is_dimmed: false, is_underline: false }
+    symlink: { foreground: "#34DACA", is_bold: false, is_dimmed: false, is_underline: false }
+    pipe: { foreground: "#455355", is_bold: false, is_dimmed: false, is_underline: false }
+    block_device: { foreground: "#93B4BD", is_bold: false, is_dimmed: false, is_underline: false }
+    char_device: { foreground: "#93B4BD", is_bold: false, is_dimmed: false, is_underline: false }
+    socket: { foreground: "#E9ACC9", is_bold: false, is_dimmed: false, is_underline: false }
+    special: { foreground: "#BFBAFA", is_bold: false, is_dimmed: false, is_underline: false }
+    executable: { foreground: "#87D4A4", is_bold: false, is_dimmed: false, is_underline: false }
+    mount_point: { foreground: "#2AA5B5", is_bold: false, is_dimmed: false, is_underline: false }
+
+perms:
+    user_read: { foreground: "#93B4BD", is_bold: false, is_dimmed: false, is_underline: false }
+    user_write: { foreground: "#93B4BD", is_bold: false, is_dimmed: false, is_underline: false }
+    user_execute_file: { foreground: "#93B4BD", is_bold: false, is_dimmed: false, is_underline: false }
+    user_execute_other: { foreground: "#93B4BD", is_bold: false, is_dimmed: false, is_underline: false }
+    group_read: { foreground: "#93B4BD", is_bold: false, is_dimmed: false, is_underline: false }
+    group_write: { foreground: "#93B4BD", is_bold: false, is_dimmed: false, is_underline: false }
+    group_execute: { foreground: "#93B4BD", is_bold: false, is_dimmed: false, is_underline: false }
+    other_read: { foreground: "#93B4BD", is_bold: false, is_dimmed: false, is_underline: false }
+    other_write: { foreground: "#93B4BD", is_bold: false, is_dimmed: false, is_underline: false }
+    other_execute: { foreground: "#93B4BD", is_bold: false, is_dimmed: false, is_underline: false }
+    special_user_file: { foreground: "#E0CB7E", is_bold: false, is_dimmed: false, is_underline: false }
+    special_other: { foreground: "#E0CB7E", is_bold: false, is_dimmed: false, is_underline: false }
+    attribute: { foreground: "#455355", is_bold: false, is_dimmed: false, is_underline: false }
+
+size:
+    major: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+    minor: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+    number_byte: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+    number_kilo: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+    number_mega: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+    number_giga: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+    number_huge: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+    unit_byte: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+    unit_kilo: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+    unit_mega: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+    unit_giga: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+    unit_huge: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+
+users:
+    user_you: { foreground: "#C8D4D5", is_bold: false, is_dimmed: false, is_underline: false }
+    user_root: { foreground: "#E0CB7E", is_bold: false, is_dimmed: false, is_underline: false }
+    user_other: { foreground: "#C8D4D5", is_bold: false, is_dimmed: false, is_underline: false }
+    group_yours: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+    group_other: { foreground: "#455355", is_bold: false, is_dimmed: false, is_underline: false }
+    group_root: { foreground: "#E0CB7E", is_bold: false, is_dimmed: false, is_underline: false }
+
+links:
+    normal: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+    multi_link_file: { foreground: "#BFBAFA", is_bold: false, is_dimmed: false, is_underline: false }
+
+git:
+    new: { foreground: "#87D4A4", is_bold: false, is_dimmed: false, is_underline: false }
+    modified: { foreground: "#B9F2FF", is_bold: false, is_dimmed: false, is_underline: false }
+    deleted: { foreground: "#F27E7E", is_bold: false, is_dimmed: false, is_underline: false }
+    renamed: { foreground: "#2AA5B5", is_bold: false, is_dimmed: false, is_underline: false }
+    typechange: { foreground: "#E0CB7E", is_bold: false, is_dimmed: false, is_underline: false }
+    ignored: { foreground: "#455355", is_bold: false, is_dimmed: false, is_underline: false }
+    conflicted: { foreground: "#F27E7E", is_bold: true, is_dimmed: false, is_underline: false }
+
+git_repo:
+    branch_main: { foreground: "#87D4A4", is_bold: false, is_dimmed: false, is_underline: false }
+    branch_other: { foreground: "#B9F2FF", is_bold: false, is_dimmed: false, is_underline: false }
+    git_clean: { foreground: "#87D4A4", is_bold: false, is_dimmed: false, is_underline: false }
+    git_dirty: { foreground: "#E0CB7E", is_bold: false, is_dimmed: false, is_underline: false }
+
+security_context:
+    selinux:
+        colon: { foreground: "#455355", is_bold: false, is_dimmed: false, is_underline: false }
+        user: { foreground: "#C8D4D5", is_bold: false, is_dimmed: false, is_underline: false }
+        role: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+        typ: { foreground: "#93B4BD", is_bold: false, is_dimmed: false, is_underline: false }
+        range: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+
+file_type:
+    image: { foreground: "#BFBAFA", is_bold: false, is_dimmed: false, is_underline: false }
+    video: { foreground: "#E9ACC9", is_bold: false, is_dimmed: false, is_underline: false }
+    music: { foreground: "#34DACA", is_bold: false, is_dimmed: false, is_underline: false }
+    lossless: { foreground: "#B9F2FF", is_bold: false, is_dimmed: false, is_underline: false }
+    crypto: { foreground: "#87D4A4", is_bold: false, is_dimmed: false, is_underline: false }
+    document: { foreground: "#C8D4D5", is_bold: false, is_dimmed: false, is_underline: false }
+    compressed: { foreground: "#93B4BD", is_bold: false, is_dimmed: false, is_underline: false }
+    temp: { foreground: "#455355", is_bold: false, is_dimmed: false, is_underline: false }
+    compiled: { foreground: "#74959C", is_bold: false, is_dimmed: false, is_underline: false }
+    build: { foreground: "#2AA5B5", is_bold: false, is_dimmed: false, is_underline: false }
+    source: { foreground: "#C8D4D5", is_bold: false, is_dimmed: false, is_underline: false }
+
+punctuation: { foreground: "#455355", is_bold: false, is_dimmed: false, is_underline: false }
+date: { foreground: "#455355", is_bold: false, is_dimmed: false, is_underline: false }
+inode: { foreground: "#455355", is_bold: false, is_dimmed: false, is_underline: false }
+blocks: { foreground: "#455355", is_bold: false, is_dimmed: false, is_underline: false }
+header: { foreground: "#B9F2FF", is_bold: false, is_dimmed: false, is_underline: false }
+octal: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+flags: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+
+symlink_path: { foreground: "#9AABAD", is_bold: false, is_dimmed: false, is_underline: false }
+control_char: { foreground: "#F27E7E", is_bold: false, is_dimmed: false, is_underline: false }
+broken_symlink: { foreground: "#F27E7E", is_bold: false, is_dimmed: false, is_underline: false }
+broken_path_overlay: { foreground: "#F27E7E", is_bold: false, is_dimmed: false, is_underline: false }
+
+filenames:
+    README:
+        filename: { foreground: "#C8D4D5", is_bold: false, is_dimmed: false, is_underline: false }
+    README.md:
+        filename: { foreground: "#C8D4D5", is_bold: false, is_dimmed: false, is_underline: false }
+    README.rst:
+        filename: { foreground: "#C8D4D5", is_bold: false, is_dimmed: false, is_underline: false }
+    README.txt:
+        filename: { foreground: "#C8D4D5", is_bold: false, is_dimmed: false, is_underline: false }
+extensions:

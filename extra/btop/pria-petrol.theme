@@ -1,0 +1,75 @@
+# Pria Petrol btop theme
+# Neutral UI; visualizations use the Pria palette and semantic capacity scales.
+
+# Main
+theme[main_bg]="#182426"
+theme[main_fg]="#C8D4D5"
+theme[title]="#C8D4D5"
+theme[hi_fg]="#B9F2FF"
+
+# Selection and secondary text
+theme[selected_bg]="#22454A"
+theme[selected_fg]="#C8D4D5"
+theme[inactive_fg]="#455355"
+theme[graph_text]="#9AABAD"
+theme[proc_misc]="#34DACA"
+theme[meter_bg]="#243437"
+
+# Structure
+theme[cpu_box]="#455355"
+theme[mem_box]="#455355"
+theme[net_box]="#455355"
+theme[proc_box]="#455355"
+theme[div_line]="#243437"
+
+# Temperature: cyan is cool, blue is warm, rose is critical.
+theme[temp_start]="#34DACA"
+theme[temp_mid]="#2AA5B5"
+theme[temp_end]="#E9ACC9"
+
+# CPU: neutral until load is high, then rose. Keeps CPU numbers out of blue.
+theme[cpu_start]="#C8D4D5"
+theme[cpu_mid]="#C8D4D5"
+theme[cpu_end]="#E9ACC9"
+
+# Process list: blue when light, sky when busy, cyan when heavy.
+# btop applies this to name, CPU, memory and thread columns.
+theme[process_start]="#2AA5B5"
+theme[process_mid]="#B9F2FF"
+theme[process_end]="#34DACA"
+
+# Memory: green is capacity, blue is the middle, rose is pressure.
+theme[free_start]="#E9ACC9"
+theme[free_mid]="#2AA5B5"
+theme[free_end]="#87D4A4"
+
+# btop reuses this gradient for CPU/GPU watts and P-states.
+# Keep it fg so power values read as text, not as a data category.
+theme[cached_start]="#C8D4D5"
+theme[cached_mid]="#C8D4D5"
+theme[cached_end]="#C8D4D5"
+
+theme[available_start]="#E9ACC9"
+theme[available_mid]="#2AA5B5"
+theme[available_end]="#87D4A4"
+
+theme[used_start]="#87D4A4"
+theme[used_mid]="#2AA5B5"
+theme[used_end]="#E9ACC9"
+
+# Network: download is cool, upload is warm-violet; clearly distinct.
+theme[download_start]="#2AA5B5"
+theme[download_mid]="#B9F2FF"
+theme[download_end]="#34DACA"
+
+theme[upload_start]="#BFBAFA"
+theme[upload_mid]="#E9ACC9"
+theme[upload_end]="#E9ACC9"
+
+# Process states
+theme[proc_banner_bg]="#243437"
+theme[proc_banner_fg]="#C8D4D5"
+theme[proc_pause_bg]="#243437"
+theme[proc_follow_bg]="#22454A"
+theme[followed_bg]="#22454A"
+theme[followed_fg]="#B9F2FF"

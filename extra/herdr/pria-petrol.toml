@@ -1,0 +1,35 @@
+# Pria Petrol theme for Herdr.
+#
+# Herdr cannot import a separate theme file. Merge this block into
+# ~/.config/herdr/config.toml, then run:
+#
+#   herdr server reload-config
+
+[theme]
+name = "terminal"
+auto_switch = false
+
+[theme.custom]
+overlay0       = "#9AABAD"
+subtext0       = "#9aabad"
+text           = "#C8D4D5"
+accent         = "#93B4BD"
+
+sidebar_bg     = "#162123"
+active_row_bg  = "#243437"
+selection_bg   = "#22454A"
+
+panel_bg       = "#162123"
+surface0       = "#162123"
+overlay1       = "#9AABAD"
+
+surface1       = "#22454A"
+surface_dim    = "#162123"
+
+green          = "#B9F2FF"
+yellow         = "#BFBAFA"
+teal           = "#87D4A4"
+red            = "#E9ACC9"
+mauve          = "#93b4bd"
+blue           = "#2AA5B5"
+peach          = "#E0CB7E"
