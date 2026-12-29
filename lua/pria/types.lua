@@ -45,6 +45,7 @@
 ---@field decorator string
 ---@field member string
 ---@field constant? string
+---@field escape? string
 ---@field success string
 ---@field warning string
 ---@field error string

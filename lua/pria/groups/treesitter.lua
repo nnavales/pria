@@ -15,7 +15,7 @@ function M.get(c, opts)
 		["@string"] = "String",
 		["@string.documentation"] = "@string",
 		["@string.regexp"] = { fg = c.string },
-		["@string.escape"] = { fg = c.decorator },
+		["@string.escape"] = { fg = c.escape },
 
 		["@character"] = "Character",
 		["@character.printf"] = "@character",

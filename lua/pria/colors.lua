@@ -24,6 +24,7 @@ function M.setup(opts)
 	end
 
 	colors.constant = colors.constant or colors.fg
+	colors.escape = colors.escape or colors.decorator
 	colors.comment = colors.comment or util.mix(colors.fg2, colors.bg, 0.15)
 	colors.faint = colors.faint or util.mix(colors.fg2, colors.bg, 0.62) -- line numbers, nontext, disabled
 	colors.structure = colors.structure or util.darken(colors.member, 0.055)
