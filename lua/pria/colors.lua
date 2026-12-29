@@ -37,6 +37,7 @@ function M.setup(opts)
 	-- UI tokens derive from UI roles, never from syntax roles, so retuning
 	-- syntax colors does not move selections, diffs, diagnostics or git signs.
 	colors.selection = colors.selection or wash(colors.info, 0.28)
+	colors.visual = colors.visual or colors.selection
 
 	colors.success = colors.success or colors.string
 	colors.error = colors.error or "#FF7A7A"
@@ -56,12 +57,13 @@ function M.setup(opts)
 		change = colors.hint,
 	}
 
-	colors.diff = colors.diff or {
-		add = wash(colors.success, 0.16),
-		change = wash(colors.info, 0.16),
-		delete = wash(colors.error, 0.16),
-		text = wash(colors.info, 0.22),
-	}
+	colors.diff = colors.diff
+		or {
+			add = wash(colors.success, 0.16),
+			change = wash(colors.info, 0.16),
+			delete = wash(colors.error, 0.16),
+			text = wash(colors.info, 0.22),
+		}
 
 	-- Inline diagnostics render as chips: a calm, desaturated accent for the
 	-- text on a faint color-tinted background.
@@ -69,18 +71,20 @@ function M.setup(opts)
 		return util.desaturate(util.mix(colors.fg, accent, 0.6), 0.2)
 	end
 
-	colors.diagnostic_fg = colors.diagnostic_fg or {
-		error = annotation(colors.error),
-		warning = annotation(colors.warning),
-		info = annotation(colors.info),
-		hint = annotation(colors.hint),
-	}
-	colors.diagnostic_bg = colors.diagnostic_bg or {
-		error = wash(colors.error, 0.18),
-		warning = wash(colors.warning, 0.18),
-		info = wash(colors.info, 0.18),
-		hint = wash(colors.hint, 0.18),
-	}
+	colors.diagnostic_fg = colors.diagnostic_fg
+		or {
+			error = annotation(colors.error),
+			warning = annotation(colors.warning),
+			info = annotation(colors.info),
+			hint = annotation(colors.hint),
+		}
+	colors.diagnostic_bg = colors.diagnostic_bg
+		or {
+			error = wash(colors.error, 0.18),
+			warning = wash(colors.warning, 0.18),
+			info = wash(colors.info, 0.18),
+			hint = wash(colors.hint, 0.18),
+		}
 
 	if opts.terminal_colors then
 		local terminal = {

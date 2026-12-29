@@ -1,42 +1,29 @@
--- Petrol and diamond: a muted blue syntax variant. Low-chroma hues move from
--- sea-glass teal through deep petrol and sapphire to periwinkle, keeping
--- readable contrast on the dark background without vivid accents.
--- Colors marked LOCKED are settled; do not retune them.
 ---@type pria.Variant
 return {
 	background = "dark",
 	palette = {
-		-- default surfaces
-		bg = "#1E2224",
-		bg2 = "#181A1B",
-		bg3 = "#2D3235",
+		-- base colors: the shared well everything else points to
+		blue = "#2AA5B5",
+		sky = "#B9F2FF",
+		cyan = "#34DACA",
+		green = "#87D4A4",
+		silver = "#93B4BD",
+		yellow = "#E0CB7E",
+		rose = "#E9ACC9",
+		lilac = "#BFBAFA",
+		orange = "#DCA474",
+		red = "#F27E7E",
 
-		-- default text
-		fg = "#AAB9BC", -- un paso más claro, menos apagado
-		fg2 = "#7C8B8E", -- se retira de verdad
-
-		-- default base colors
-		blue = "#52ADC2", -- LOCKED: petrol, hue of #004B56 (211°) lifted for contrast
-		cyan = "#e6fbff", -- functions, methods: snow, bright cold white
-		sky = "#8fd8e8", -- types, builtin-types: sword steel with a clear cold blue sheen
-		green = "#6BC4A8", -- strings, success, git add: sea glass aqua
-		lilac = "#A3B0F0",
-		silver = "#89A4AC", -- members, attributes: steel blue
-		yellow = "#D6C27A",
-
-		rose = "#F7ABD1",
-		red = "#FF7A7A",
-		orange = "#ECA25C",
-
-		-- default roles
+		-- semantic roles: point at a base color, or set a hex directly
 		keyword = "blue",
 		func = "cyan",
 		type = "sky",
 		string = "green",
-		number = "yellow",
 		decorator = "lilac",
 		member = "silver",
 		constant = "fg",
+		escape = "rose",
+		number = "yellow",
 
 		success = "green",
 		warning = "yellow",
@@ -44,10 +31,20 @@ return {
 		info = "blue",
 		hint = "sky",
 
-		structure = "#738388", -- delimiters/brackets/operators (derived from silver)
-		comment = "#6a888f",
+		-- default surfaces
+		bg = "#182426",
+		bg2 = "#162123",
+		bg3 = "#243437",
+
+		-- default text
+		fg = "#c8d4d5",
+		fg2 = "#9AABAD",
+
+		-- others
+		structure = "#74959C",
+		comment = "#7A8486",
 	},
 	ui = {
-		match = "#91B1BB", -- matching bracket/parens on hover (MatchParen): same hue as structure, brighter
+		match = "#A6D3DC",
 	},
 }

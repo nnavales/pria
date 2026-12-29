@@ -1,5 +1,6 @@
 ---@class pria.UI
 ---@field selection? string
+---@field visual? string
 ---@field search? string
 ---@field search_bg? string
 ---@field substitute? string
@@ -97,6 +98,7 @@
 ---@field faint string
 ---@field structure string
 ---@field selection string
+---@field visual string
 ---@field search string
 ---@field search_bg string
 ---@field substitute string

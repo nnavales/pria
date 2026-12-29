@@ -102,10 +102,10 @@ function M.get(c, opts)
 		IncSearch = { bg = c.search, fg = c.bg, bold = true },
 		CurSearch = { bg = c.search, fg = c.bg, bold = true },
 		Substitute = { bg = c.substitute, fg = c.bg },
-		MatchParen = { fg = c.match, bold = true },
+		MatchParen = { fg = c.match, bold = false },
 
-		Visual = { bg = c.selection },
-		VisualNOS = { bg = c.selection },
+		Visual = { bg = c.visual },
+		VisualNOS = { bg = c.visual },
 
 		DiffAdd = { bg = c.diff.add },
 		DiffChange = { bg = c.diff.change },
