@@ -1,1 +1,1 @@
-require("pria").load()
+require("pria").load({ variant = "default" })

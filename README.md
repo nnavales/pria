@@ -19,7 +19,7 @@ Pria is a colorscheme of muted metal and luminous color.
     lazy = false,
     priority = 1000,
     opts = {
-        variant = "default",                    -- Palette variant (see lua/pria/palettes/)
+        variant = "default",                    -- Palette variant: "default", "01", "02", ... (see lua/pria/palettes/)
         transparent = false,                    -- Disable background color (use terminal background)
         dim = true,                             -- Dim inactive windows
         borders = true,                         -- Show borders around floating windows and popups
@@ -32,18 +32,22 @@ Pria is a colorscheme of muted metal and luminous color.
             builtins = { italic = true },       -- Built-in variables (self, this, super)
         },
     },
+    config = function(_, opts)
+        require("pria").setup(opts)
+    end,
 }
 ```
 
-Call this after lazy.nvim has loaded:
+Or load it directly:
 
 ```lua
-vim.cmd.colorscheme("pria")
+vim.cmd.colorscheme("pria")    -- default (also: pria-00)
+vim.cmd.colorscheme("pria-01") -- variant 01
 ```
 
 Each style accepts attributes such as `bold`, `italic`, and `underline`.
 
-Palette variants live in `lua/pria/palettes/`, one file per variant. The `palette` table has two layers:
+Palette variants live in `lua/pria/palettes/`, one file per variant (available as `colorscheme pria`, `pria-00`, `pria-01`, ...). The `palette` table has two layers:
 
 - **Base colors**: named hex values (`blue`, `green`, `rose`, `bg`, ...). This is the single source of truth.
 - **Semantic roles**: references to a base color name (`keyword = "blue"`) or a raw hex (`keyword = "#79BCF6"`).

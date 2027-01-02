@@ -12,8 +12,12 @@ local function apply(groups)
 	end
 end
 
+local function is_pria_colorscheme(name)
+	return name == "pria" or type(name) == "string" and name:match("^pria%-") ~= nil
+end
+
 local function reapply()
-	if vim.g.colors_name ~= "pria" then
+	if not is_pria_colorscheme(vim.g.colors_name) then
 		return
 	end
 	local groups = build(require("pria.config").extend())
@@ -39,7 +43,8 @@ function M.setup(opts)
 	end
 
 	vim.o.termguicolors = true
-	vim.g.colors_name = "pria"
+	local variant = opts.variant or "default"
+	vim.g.colors_name = (variant == "default") and "pria" or ("pria-" .. variant)
 
 	apply(groups)
 

@@ -1,5 +1,5 @@
 [delta]
-  syntax-theme                 = pria-petrol
+  syntax-theme                 = pria-01
 
   plus-style                   = "syntax #283D38"
   plus-emph-style              = "#87D4A4 #283D38 bold"

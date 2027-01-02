@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
   <key>name</key>
-  <string>pria-petrol</string>
+  <string>pria-01</string>
   <key>settings</key>
   <array>
     <dict>
@@ -584,7 +584,7 @@
   <key>colorSpaceName</key>
   <string>sRGB</string>
   <key>semanticClass</key>
-  <string>theme.dark.pria-petrol</string>
+  <string>theme.dark.pria-01</string>
   <key>author</key>
   <string>pria</string>
   <key>comment</key>
